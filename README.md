@@ -2,6 +2,7 @@
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25320932.svg)](https://doi.org/10.5281/zenodo.25320932)
 
 LAMP merges long-read transcriptome assemblies from several samples into one high-confidence transcript annotation.
 Give it one assembly (GTF) and the reads of each sample, plus the reference genome; it returns a merged GTF.
@@ -128,6 +129,6 @@ version (`lamp --version`), the command, the error message and the log file. Con
 
 ## Version history
 
-- **1.1.0**: models for Nanopore cDNA and PacBio data; `lamp-train` for custom models; faster read mapping; input
+- **1.1.0** (December 2026): models for Nanopore cDNA and PacBio data; `lamp-train` for custom models; faster read mapping; input
   checks before a run starts.
 - **1.0.0** (December 2025): first release.
