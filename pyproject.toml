@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "LAMP"
+version = "1.1.0"
+description = "LAMP - Long-read Transcriptome Assembly Merge Platform"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    {name = "Jizhou ZHANG", email = "jizhouzhang@cuhk.edu.hk"}
+]
+maintainers = [
+    {name = "Jizhou ZHANG", email = "jizhouzhang@cuhk.edu.hk"}
+]
+keywords = [
+    "bioinformatics",
+    "transcriptome",
+    "long-read",
+    "RNA-seq",
+    "Nanopore",
+    "PacBio",
+    "assembly",
+    "isoform"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3 :: Only",
+    "Operating System :: OS Independent",
+    "Environment :: Console"
+]
+
+# Lower bounds are the versions LAMP is tested with (see env.yml). The bundled models were saved with XGBoost 3.1.
+# minimap2 (>=2.30) must be on PATH.
+dependencies = [
+    "numpy>=2.3",
+    "pandas>=2.3",
+    "scikit-learn>=1.7.1",
+    "xgboost>=3.1",
+    "biopython>=1.85",
+    "interlap>=0.2.7",
+    "pysam>=0.23",
+    "joblib>=1.6",
+    "tqdm>=4.67",
+    "edlib>=1.3.9",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/TFC-Lab-CUHK/LAMP"
+"Source Code" = "https://github.com/TFC-Lab-CUHK/LAMP"
+
+# Command-line tools
+[project.scripts]
+lamp = "lamp.run_lamp:main"
+lamp-train = "lamp.run_model_training:main"
+
+# Setuptools configuration
+[tool.setuptools]
+packages = [
+    "lamp",
+    "lamp.common",
+    "lamp.parsers",
+    "lamp.feature_extraction", 
+    "lamp.core",
+    "lamp.training"
+]
+
+[tool.setuptools.package-data]
+lamp = ["data/*.zip"]

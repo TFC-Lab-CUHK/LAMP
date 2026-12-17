@@ -1,0 +1,42 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1"  # weekly: catch dependency releases that break LAMP or change its output
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash -el {0}  # login shell, so the micromamba environment is active
+
+jobs:
+  pinned:
+    name: env.yml (tested versions)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: env.yml
+          create-args: pytest
+      - run: pip install --no-deps .
+      - run: pytest -q tests
+
+  latest:
+    name: newest dependencies, Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: lamp-latest
+          create-args: -c conda-forge -c bioconda python=${{ matrix.python }} pip minimap2 pychopper
+      - run: pip install . pytest
+      - run: pip list
+      - run: pytest -q tests
